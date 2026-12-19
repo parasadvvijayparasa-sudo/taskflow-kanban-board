@@ -1,21 +1,19 @@
 :root {
-  color-scheme: light;
-  --color-text: #20283a;
-  --color-muted: #788196;
-  --color-primary: #6558d3;
-  --color-primary-dark: #5145bd;
-  --color-page: #f4f6fb;
-  --color-surface: #ffffff;
-  --color-board: #eef1f7;
-  --color-border: #e5e8f0;
-  --color-high: #d54d5b;
-  --color-high-bg: #fff0f1;
-  --color-medium: #b87918;
-  --color-medium-bg: #fff6e6;
-  --color-low: #268260;
-  --color-low-bg: #e9f8f1;
-  --shadow-card: 0 3px 10px rgb(34 42 70 / 5%), 0 1px 2px rgb(34 42 70 / 4%);
-  --shadow-header: 0 1px 0 rgb(35 43 69 / 5%);
+  color-scheme: dark;
+  --bg-board: #0B0F19;
+  --bg-column: #151B2B;
+  --bg-card: #1E263B;
+  --border-color: #2D3748;
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --priority-high-text: #FCA5A5;
+  --priority-high-bg: rgba(239, 68, 68, 0.18);
+  --priority-medium-text: #FCD34D;
+  --priority-medium-bg: rgba(245, 158, 11, 0.18);
+  --priority-low-text: #6EE7B7;
+  --priority-low-bg: rgba(16, 185, 129, 0.18);
 }
 
 * {
@@ -25,8 +23,8 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--color-page);
-  color: var(--color-text);
+  background: var(--bg-board);
+  color: var(--text-main);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.5;
@@ -39,8 +37,8 @@ select {
 }
 
 .app-header {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-header);
+  background: var(--bg-column);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%);
 }
 
 .header-content {
@@ -58,7 +56,7 @@ select {
   flex: 0 0 auto;
   align-items: center;
   gap: 11px;
-  color: var(--color-text);
+  color: var(--text-main);
   text-decoration: none;
 }
 
@@ -68,8 +66,8 @@ select {
   height: 36px;
   place-items: center;
   border-radius: 11px;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--accent);
+  color: var(--text-main);
   font-size: 18px;
   font-weight: 750;
 }
@@ -89,10 +87,10 @@ select {
 .add-task-form input,
 .add-task-form select {
   height: 42px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--bg-card);
+  color: var(--text-main);
 }
 
 .add-task-form input {
@@ -101,7 +99,7 @@ select {
 }
 
 .add-task-form input::placeholder {
-  color: #9aa2b2;
+  color: var(--text-muted);
 }
 
 .add-task-form select {
@@ -114,21 +112,21 @@ select {
   padding: 0 17px;
   border: 0;
   border-radius: 8px;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--accent);
+  color: var(--text-main);
   cursor: pointer;
   font-weight: 650;
   transition: background-color 140ms ease;
 }
 
 .add-task-form button:hover {
-  background: var(--color-primary-dark);
+  background: var(--accent-hover);
 }
 
 .add-task-form button:focus-visible,
 .add-task-form input:focus-visible,
 .add-task-form select:focus-visible {
-  outline: 3px solid rgb(101 88 211 / 25%);
+  outline: 3px solid rgb(59 130 246 / 35%);
   outline-offset: 2px;
 }
 
@@ -148,7 +146,7 @@ select {
 
 .eyebrow {
   margin: 0 0 4px;
-  color: var(--color-primary);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 1.15px;
@@ -164,7 +162,7 @@ select {
 
 .board-summary {
   margin: 0 0 2px;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .board {
@@ -177,9 +175,9 @@ select {
 .column {
   min-height: 420px;
   padding: 18px;
-  border: 1px solid #e8ebf2;
+  border: 1px solid var(--border-color);
   border-radius: 13px;
-  background: var(--color-board);
+  background: var(--bg-column);
 }
 
 .column-header {
@@ -203,7 +201,7 @@ select {
 }
 
 .task-count {
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 550;
 }
@@ -215,19 +213,19 @@ select {
 }
 
 .todo-indicator {
-  background: #8994ab;
+  background: var(--text-muted);
 }
 
 .progress-indicator {
-  background: #6b60d9;
+  background: var(--accent);
 }
 
 .done-indicator {
-  background: #38a67c;
+  background: var(--priority-low-text);
 }
 
 .column-menu {
-  color: #9ba3b3;
+  color: var(--text-muted);
   font-size: 23px;
   font-weight: 700;
   line-height: 1;
@@ -240,10 +238,17 @@ select {
 
 .task-card {
   padding: 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: var(--bg-card);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 22%), 0 1px 3px rgb(0 0 0 / 18%);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.task-card:hover {
+  border-color: #3B4A63;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 28%), 0 2px 5px rgb(0 0 0 / 20%);
+  transform: translateY(-2px);
 }
 
 .task-meta {
@@ -265,22 +270,22 @@ select {
 }
 
 .priority-high {
-  background: var(--color-high-bg);
-  color: var(--color-high);
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
 }
 
 .priority-medium {
-  background: var(--color-medium-bg);
-  color: var(--color-medium);
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
 }
 
 .priority-low {
-  background: var(--color-low-bg);
-  color: var(--color-low);
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
 }
 
 .task-id {
-  color: #a0a7b5;
+  color: var(--text-muted);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.35px;
@@ -296,7 +301,7 @@ select {
 .task-description {
   min-height: 42px;
   margin: 6px 0 15px;
-  color: var(--color-muted);
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -309,7 +314,7 @@ select {
 }
 
 .due-date {
-  color: #7e8799;
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 550;
 }
@@ -326,25 +331,25 @@ select {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #e6edff;
-  color: #5268a8;
+  background: rgb(59 130 246 / 18%);
+  color: var(--text-main);
   font-size: 9px;
   font-weight: 750;
 }
 
 .assignee-lilac {
-  background: #f0e9ff;
-  color: #7757ad;
+  background: rgb(148 163 184 / 18%);
+  color: var(--text-main);
 }
 
 .assignee-peach {
-  background: #fff0e7;
-  color: #b56840;
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
 }
 
 .assignee-mint {
-  background: #e4f5ef;
-  color: #34846b;
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
 }
 
 .visually-hidden {
