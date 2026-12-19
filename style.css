@@ -1,19 +1,19 @@
 :root {
-  color-scheme: dark;
-  --bg-board: #0B0F19;
-  --bg-column: #151B2B;
-  --bg-card: #1E263B;
-  --border-color: #2D3748;
-  --accent: #3B82F6;
-  --accent-hover: #2563EB;
-  --text-main: #F1F5F9;
-  --text-muted: #94A3B8;
-  --priority-high-text: #FCA5A5;
-  --priority-high-bg: rgba(239, 68, 68, 0.18);
-  --priority-medium-text: #FCD34D;
-  --priority-medium-bg: rgba(245, 158, 11, 0.18);
-  --priority-low-text: #6EE7B7;
-  --priority-low-bg: rgba(16, 185, 129, 0.18);
+  color-scheme: light;
+  --bg-board: #EFF6FF;
+  --bg-column: #DBEAFE;
+  --bg-card: #FFFFFF;
+  --border-color: #BFDBFE;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --priority-high-text: #B91C1C;
+  --priority-high-bg: #FEE2E2;
+  --priority-medium-text: #B45309;
+  --priority-medium-bg: #FEF3C7;
+  --priority-low-text: #047857;
+  --priority-low-bg: #D1FAE5;
 }
 
 * {
@@ -38,7 +38,7 @@ select {
 
 .app-header {
   background: var(--bg-column);
-  box-shadow: 0 1px 0 rgb(0 0 0 / 20%);
+  box-shadow: 0 1px 0 rgb(15 23 42 / 10%);
 }
 
 .header-content {
@@ -67,7 +67,7 @@ select {
   place-items: center;
   border-radius: 11px;
   background: var(--accent);
-  color: var(--text-main);
+  color: #FFFFFF;
   font-size: 18px;
   font-weight: 750;
 }
@@ -113,7 +113,7 @@ select {
   border: 0;
   border-radius: 8px;
   background: var(--accent);
-  color: var(--text-main);
+  color: #FFFFFF;
   cursor: pointer;
   font-weight: 650;
   transition: background-color 140ms ease;
@@ -126,7 +126,7 @@ select {
 .add-task-form button:focus-visible,
 .add-task-form input:focus-visible,
 .add-task-form select:focus-visible {
-  outline: 3px solid rgb(59 130 246 / 35%);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -241,13 +241,13 @@ select {
   border: 1px solid var(--border-color);
   border-radius: 10px;
   background: var(--bg-card);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 22%), 0 1px 3px rgb(0 0 0 / 18%);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
   transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 
 .task-card:hover {
-  border-color: #3B4A63;
-  box-shadow: 0 8px 18px rgb(0 0 0 / 28%), 0 2px 5px rgb(0 0 0 / 20%);
+  border-color: #93C5FD;
+  box-shadow: 0 8px 18px rgb(15 23 42 / 10%), 0 2px 5px rgb(15 23 42 / 7%);
   transform: translateY(-2px);
 }
 
@@ -331,7 +331,7 @@ select {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: rgb(59 130 246 / 18%);
+  background: rgb(37 99 235 / 18%);
   color: var(--text-main);
   font-size: 9px;
   font-weight: 750;
