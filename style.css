@@ -1,19 +1,19 @@
-:root {
-  color-scheme: light;
-  --bg-board: #EFF6FF;
-  --bg-column: #DBEAFE;
-  --bg-card: #FFFFFF;
-  --border-color: #BFDBFE;
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
-  --text-main: #0F172A;
-  --text-muted: #475569;
-  --priority-high-text: #B91C1C;
-  --priority-high-bg: #FEE2E2;
-  --priority-medium-text: #B45309;
-  --priority-medium-bg: #FEF3C7;
-  --priority-low-text: #047857;
-  --priority-low-bg: #D1FAE5;
+root {
+  color-scheme: dark;
+  --bg-board: #0A2540;
+  --bg-column: rgba(17, 50, 91, 0.55);
+  --bg-card: rgba(26, 67, 115, 0.85);
+  --border-color: rgba(147, 197, 253, 0.22);
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --text-main: #F8FAFC;
+  --text-muted: #CBD5E1;
+  --priority-high-text: #F87171;
+  --priority-high-bg: rgba(248, 113, 113, 0.14);
+  --priority-medium-text: #FBBF24;
+  --priority-medium-bg: rgba(251, 191, 36, 0.14);
+  --priority-low-text: #34D399;
+  --priority-low-bg: rgba(52, 211, 153, 0.14);
 }
 
 * {
@@ -23,7 +23,11 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--bg-board);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(59 130 246 / 22%), transparent 34%),
+    radial-gradient(ellipse at 92% 100%, rgb(99 102 241 / 16%) 0%, rgb(34 211 238 / 10%) 24%, transparent 44%),
+    var(--bg-board);
+  background-attachment: fixed;
   color: var(--text-main);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 15px;
@@ -37,8 +41,11 @@ select {
 }
 
 .app-header {
+  border-bottom: 1px solid var(--border-color);
   background: var(--bg-column);
-  box-shadow: 0 1px 0 rgb(15 23 42 / 10%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 8px 30px rgb(2 12 27 / 15%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .header-content {
@@ -112,15 +119,17 @@ select {
   padding: 0 17px;
   border: 0;
   border-radius: 8px;
-  background: var(--accent);
+  background: linear-gradient(110deg, #3B82F6, #2563EB);
+  box-shadow: 0 4px 16px rgb(59 130 246 / 32%);
   color: #FFFFFF;
   cursor: pointer;
   font-weight: 650;
-  transition: background-color 140ms ease;
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .add-task-form button:hover {
-  background: var(--accent-hover);
+  box-shadow: 0 6px 22px rgb(59 130 246 / 45%);
+  filter: brightness(1.08);
 }
 
 .add-task-form button:focus-visible,
@@ -178,6 +187,9 @@ select {
   border: 1px solid var(--border-color);
   border-radius: 13px;
   background: var(--bg-column);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%), 0 12px 32px rgb(2 12 27 / 12%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .column-header {
@@ -237,18 +249,33 @@ select {
 }
 
 .task-card {
+  --priority-color: transparent;
   padding: 16px;
   border: 1px solid var(--border-color);
+  border-left: 4px solid var(--priority-color);
   border-radius: 10px;
   background: var(--bg-card);
-  box-shadow: 0 4px 12px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
-  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  box-shadow: 0 4px 16px rgb(2 12 27 / 18%), 0 1px 3px rgb(2 12 27 / 12%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task-card:has(.priority-high) {
+  --priority-color: #F87171;
+}
+
+.task-card:has(.priority-medium) {
+  --priority-color: #FBBF24;
+}
+
+.task-card:has(.priority-low) {
+  --priority-color: #34D399;
 }
 
 .task-card:hover {
-  border-color: #93C5FD;
-  box-shadow: 0 8px 18px rgb(15 23 42 / 10%), 0 2px 5px rgb(15 23 42 / 7%);
-  transform: translateY(-2px);
+  border-color: #60A5FA;
+  border-left-color: var(--priority-color, #60A5FA);
+  box-shadow: 0 10px 24px rgb(2 12 27 / 25%), 0 0 18px rgb(59 130 246 / 20%);
+  transform: translateY(-4px);
 }
 
 .task-meta {
@@ -331,7 +358,7 @@ select {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: rgb(37 99 235 / 18%);
+  background: rgb(59 130 246 / 22%);
   color: var(--text-main);
   font-size: 9px;
   font-weight: 750;
