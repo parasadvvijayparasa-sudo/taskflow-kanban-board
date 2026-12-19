@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fb">
+    <title>TaskFlow | Collaborative Sprint &amp; Kanban Workspace</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <a class="brand" href="#" aria-label="TaskFlow home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-name">TaskFlow</span>
+        </a>
+        <form class="add-task-form" aria-label="Add task">
+          <label class="visually-hidden" for="task-title-input">Task title</label>
+          <input
+            id="task-title-input"
+            name="title"
+            type="text"
+            placeholder="What needs to be done?"
+          >
+          <label class="visually-hidden" for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit">Add Task</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="board-section" aria-label="Sprint task board">
+        <div class="board-intro">
+          <div>
+            <p class="eyebrow">SPRINT WORKSPACE</p>
+            <h1>Project board</h1>
+          </div>
+          <p class="board-summary">Keep your team moving, one task at a time.</p>
+        </div>
+
+        <div class="board">
+          <section class="column" aria-labelledby="todo-heading">
+            <div class="column-header">
+              <div class="column-title-group">
+                <span class="column-indicator todo-indicator" aria-hidden="true"></span>
+                <h2 id="todo-heading">To Do <span class="task-count">(2)</span></h2>
+              </div>
+              <span class="column-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="task-list">
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-high">High</span>
+                  <span class="task-id">TASK-101</span>
+                </div>
+                <h3 class="task-title">Map the onboarding journey</h3>
+                <p class="task-description">Outline the first-time user flow and identify key moments.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">◷</span> Due Jun 18</span>
+                  <span class="assignee" aria-label="Assigned to Alex Morgan">AM</span>
+                </div>
+              </article>
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-medium">Medium</span>
+                  <span class="task-id">TASK-102</span>
+                </div>
+                <h3 class="task-title">Collect dashboard feedback</h3>
+                <p class="task-description">Gather notes from the latest customer interviews.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">◷</span> Due Jun 20</span>
+                  <span class="assignee assignee-lilac" aria-label="Assigned to Jordan Lee">JL</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="column" aria-labelledby="progress-heading">
+            <div class="column-header">
+              <div class="column-title-group">
+                <span class="column-indicator progress-indicator" aria-hidden="true"></span>
+                <h2 id="progress-heading">In Progress <span class="task-count">(2)</span></h2>
+              </div>
+              <span class="column-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="task-list">
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-high">High</span>
+                  <span class="task-id">TASK-098</span>
+                </div>
+                <h3 class="task-title">Build the analytics overview</h3>
+                <p class="task-description">Create the layout for the new team performance dashboard.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">◷</span> Due Jun 17</span>
+                  <span class="assignee assignee-peach" aria-label="Assigned to Sam Rivera">SR</span>
+                </div>
+              </article>
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-low">Low</span>
+                  <span class="task-id">TASK-099</span>
+                </div>
+                <h3 class="task-title">Refresh empty-state illustrations</h3>
+                <p class="task-description">Add friendly guidance for screens without content.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">◷</span> Due Jun 21</span>
+                  <span class="assignee assignee-mint" aria-label="Assigned to Casey Park">CP</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="column" aria-labelledby="done-heading">
+            <div class="column-header">
+              <div class="column-title-group">
+                <span class="column-indicator done-indicator" aria-hidden="true"></span>
+                <h2 id="done-heading">Done <span class="task-count">(2)</span></h2>
+              </div>
+              <span class="column-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="task-list">
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-medium">Medium</span>
+                  <span class="task-id">TASK-094</span>
+                </div>
+                <h3 class="task-title">Document the component library</h3>
+                <p class="task-description">Publish usage guidance for the shared UI components.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">✓</span> Completed Jun 14</span>
+                  <span class="assignee assignee-lilac" aria-label="Assigned to Jordan Lee">JL</span>
+                </div>
+              </article>
+              <article class="task-card">
+                <div class="task-meta">
+                  <span class="priority-badge priority-low">Low</span>
+                  <span class="task-id">TASK-091</span>
+                </div>
+                <h3 class="task-title">Review sprint goals</h3>
+                <p class="task-description">Align the team on outcomes for this two-week sprint.</p>
+                <div class="task-footer">
+                  <span class="due-date"><span aria-hidden="true">✓</span> Completed Jun 12</span>
+                  <span class="assignee assignee-peach" aria-label="Assigned to Sam Rivera">SR</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
